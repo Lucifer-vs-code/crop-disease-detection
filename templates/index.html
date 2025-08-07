@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Crop Disease Detection</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 600px; margin: auto; }
+        h1 { text-align: center; }
+        .result { margin-top: 20px; font-size: 1.2em; }
+        img { max-width: 100%; height: auto; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Crop Disease Detection</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Select crop image:</label><br>
+        <input type="file" name="file" accept="image/*" required><br><br>
+        <button type="submit">Predict Disease</button>
+    </form>
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    {% if prediction %}
+    <div class="result">
+        <strong>Prediction:</strong> {{ prediction }} <br/>
+        <strong>Confidence:</strong> {{ confidence|round(2) }}%<br/>
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded Image" />
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
